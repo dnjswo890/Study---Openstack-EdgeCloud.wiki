@@ -1,4 +1,4 @@
-## 프로젝트 환경
+# 프로젝트 환경
 
 하이퍼바이저 : VMware  
 
@@ -22,7 +22,7 @@
 - NIC1 : Public 네트워크 (NAT) - 192.168.122.12
 - NIC2 : Internal 네트워크 (Host-only) - 192.168.123.12
 - Disk : 50GB
-
+<br><br>
 # Openstack 구성
 ## 1. 환경 구성
 ### 1) Host 구성
