@@ -1,0 +1,243 @@
+# Networking Service 
+- Networking Service는 다른 OpenStack서비스들의 네트워크를 생성하고 인터페이스 디바이스에대한 연결을 관리
+## 1. Controller Node 설정
+### 1) DB 설정
+```bash
+$ mysql
+
+MariaDB [(none)]> CREATE DATABASE neutron;
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON neutron.* TO 'neutron'@'localhost' IDENTIFIED BY 'dkagh1.';
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON neutron.* TO 'neutron'@'%' IDENTIFIED BY 'dkagh1.';
+MariaDB [(none)]> FLUSH PRIVILEGES;
+MariaDB [(none)]> exit
+```
+### 2) Neutron 사용자, 서비스, 엔드포인트 생성 및 권한 설정
+```bash
+# admin 계정으로 접속
+$ . admin-openrc
+
+# neutron 유저 생성
+$ openstack user create --domain default --password-prompt neutron
+
+# service 프로젝트의 neutron유저에게 admin 권한 부여
+$ openstack role add --project service --user neutron admin
+
+# neutron 서비스 생성
+$ openstack service create --name neutron --description "OpenStack Networking" network
+
+# Networking service API endpoint - public 생성
+$ openstack endpoint create --region RegionOne network public http://controller:9696
+
+# Networking service API endpoint - internal 생성
+$ openstack endpoint create --region RegionOne network internal http://controller:9696
+
+# Networking service API endpoint - admin 생성
+$ openstack endpoint create --region RegionOne network admin http://controller:9696
+```
+### 3) Neutron 설치 및 설정
+```bash
+$ apt install neutron-server neutron-plugin-ml2 \
+  neutron-linuxbridge-agent neutron-l3-agent neutron-dhcp-agent \
+  neutron-metadata-agent
+
+# nova 설정파일 수정
+$ vi /etc/neutron/neutron.conf
+# 해당부분만 변경 및 추가
+
+[database]
+...
+connection = mysql+pymysql://neutron:dkagh1.@controller/neutron
+
+[DEFAULT]
+...
+core_plugin = ml2
+service_plugins = router
+allow_overlapping_ips = true
+transport_url = rabbit://openstack:dkagh1.@controller
+auth_strategy = keystone
+notify_nova_on_port_status_changes = true
+notify_nova_on_port_data_changes = true
+
+[keystone_authtoken]
+...
+www_authenticate_uri = http://controller:5000
+auth_url = http://controller:5000
+memcached_servers = controller:11211
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+project_name = service
+username = neutron
+password = dkagh1.
+
+[nova]
+...
+auth_url = http://controller:5000
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+region_name = RegionOne
+project_name = service
+username = nova
+password = dkagh1.
+
+[oslo_concurrency]
+...
+lock_path = /var/lib/neutron/tmp
+
+
+
+# Modular Layer 2 (ML2) plug-in 설정파일 수정
+$ vi /etc/neutron/plugins/ml2/ml2_conf.ini
+# 해당부분만 변경 및 추가
+
+[ml2]
+...
+type_drivers = flat,vlan,vxlan
+tenant_network_types = vxlan
+mechanism_drivers = linuxbridge,l2population
+extension_drivers = port_security
+
+[ml2_type_flat]
+...
+flat_networks = provider
+
+[ml2_type_vxlan]
+...
+vni_ranges = 1:1000
+
+[securitygroup]
+...
+enable_ipset = true
+
+
+
+# Linux bridge agent 설정파일 수정
+$ vi /etc/neutron/plugins/ml2/linuxbridge_agent.ini
+# 해당부분만 변경 및 추가
+
+[linux_bridge]
+physical_interface_mappings = provider:ens33
+[vxlan]
+enable_vxlan = true
+local_ip = 192.168.123.11
+l2_population = true
+
+[securitygroup]
+...
+enable_security_group = true
+firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
+
+$ sysctl net.bridge.bridge-nf-call-iptables
+
+$ sysctl net.bridge.bridge-nf-call-ip6tables
+
+
+
+# layer-3 agent 설정파일 수정
+$ vi /etc/neutron/l3_agent.ini
+# 해당부분만 변경 및 추가
+
+[DEFAULT]
+...
+interface_driver = linuxbridge
+
+
+
+# DHCP agent 설정파일 수정
+$ vi /etc/neutron/dhcp_agent.ini
+# 해당부분만 변경 및 추가
+
+[DEFAULT]
+...
+interface_driver = linuxbridge
+dhcp_driver = neutron.agent.linux.dhcp.Dnsmasq
+enable_isolated_metadata = true
+
+
+
+# metadata agent 설정파일 수정
+$ vi /etc/neutron/metadata_agent.ini
+# 해당부분만 변경 및 추가
+
+[DEFAULT]
+...
+nova_metadata_host = controller
+metadata_proxy_shared_secret = METADATA_SECRET
+
+```
+### 4) DB 구성
+```bash
+$ su -s /bin/sh -c "neutron-db-manage --config-file /etc/neutron/neutron.conf \
+  --config-file /etc/neutron/plugins/ml2/ml2_conf.ini upgrade head" neutron
+```
+### 5) Neutron 재시작
+```bash
+$ service nova-api restart
+$ service neutron-server restart
+$ service neutron-linuxbridge-agent restart
+$ service neutron-dhcp-agent restart
+$ service neutron-metadata-agent restart
+$ service neutron-l3-agent restart
+```
+## 2. Compute Node 설정
+### 1) Neutron 설치 및 설정
+```bash
+$ apt install neutron-linuxbridge-agent
+
+# nova 설정파일 수정
+$ vi /etc/neutron/neutron.conf
+# 해당부분만 변경 및 추가
+
+[DEFAULT]
+...
+transport_url = rabbit://openstack:dkagh1.@controller
+
+[DEFAULT]
+...
+auth_strategy = keystone
+
+[keystone_authtoken]
+...
+www_authenticate_uri = http://controller:5000
+auth_url = http://controller:5000
+memcached_servers = controller:11211
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+project_name = service
+username = neutron
+password = dkagh1.
+
+[oslo_concurrency]
+...
+lock_path = /var/lib/neutron/tmp
+
+
+# Linux bridge agent 설정파일 수정
+$ vi /etc/neutron/plugins/ml2/linuxbridge_agent.ini
+# 해당부분만 변경 및 추가
+
+[linux_bridge]
+physical_interface_mappings = provider:ens33
+
+[vxlan]
+enable_vxlan = true
+local_ip = 192.168.123.12
+l2_population = true
+
+[securitygroup]
+...
+enable_security_group = true
+firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
+
+
+$ sysctl net.bridge.bridge-nf-call-iptables
+
+$ sysctl net.bridge.bridge-nf-call-ip6tables
+```
+### 2) Neutron 재시작
+```bash
+$ service nova-compute restart
+$ service neutron-linuxbridge-agent restart
+```
