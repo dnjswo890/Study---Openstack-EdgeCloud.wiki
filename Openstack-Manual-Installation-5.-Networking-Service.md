@@ -223,7 +223,7 @@ physical_interface_mappings = provider:ens33
 
 [vxlan]
 enable_vxlan = true
-local_ip = 192.168.123.12
+local_ip = 192.168.123.22
 l2_population = true
 
 [securitygroup]
