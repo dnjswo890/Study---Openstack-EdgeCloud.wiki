@@ -162,7 +162,7 @@ $ vi /etc/nova/nova.conf
 [DEFAULT]
 ...
 transport_url = rabbit://openstack:dkagh1.@controller
-my_ip = 192.168.123.12
+my_ip = 192.168.123.22
 use_neutron = true
 firewall_driver = nova.virt.firewall.NoopFirewallDriver
 
