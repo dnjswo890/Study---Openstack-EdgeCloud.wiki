@@ -1,3 +1,5 @@
+# Openstack Infra 구성도
+![구성도](https://user-images.githubusercontent.com/66814895/92147950-c51f9180-ee56-11ea-983d-c3138beeb422.jpg)
 # 프로젝트 환경
 
 하이퍼바이저 : VMware  
