@@ -128,10 +128,10 @@ l2_population = true
 enable_security_group = true
 firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
 
+
 $ sysctl net.bridge.bridge-nf-call-iptables
 
 $ sysctl net.bridge.bridge-nf-call-ip6tables
-
 
 
 # layer-3 agent 설정파일 수정
@@ -240,4 +240,31 @@ $ sysctl net.bridge.bridge-nf-call-ip6tables
 ```bash
 $ service nova-compute restart
 $ service neutron-linuxbridge-agent restart
+```
+### 해결한 오류
+```bash
+Sep 1 08:42:52 controller systemd[1]: Stopping Openstack Neutron Linux Bridge Agent...
+Sep 1 08:42:52 controller systemd[1]: Stopped Openstack Neutron Linux Bridge Agent. 
+Sep 1 08:42:52 controller systemd[1]: Starting Openstack Neutron Linux Bridge Agent... 
+Sep 1 08:42:52 controller systemd[1]: Started Openstack Neutron Linux Bridge Agent. 
+Sep 1 08:42:54 controller systemd-udevd[52594]: link_config: autonegotiation is unset or enabled, the speed and duplex are not writable. 
+Sep 1 08:42:54 controller systemd-udevd[52594]: Could not generate persistent MAC address for vxlan-1: No such file or directory 
+Sep 1 08:42:54 controller networkd-dispatcher[1126]: WARNING:Unknown index 16 seen, reloading interface list 
+Sep 1 08:42:54 controller systemd-networkd[1002]: vxlan-1: Link UP Sep 1 08:42:54 controller systemd-networkd[1002]: vxlan-1: Gained carrier 
+Sep 1 08:42:54 controller systemd-networkd[1002]: vxlan-1: Link DOWN Sep 1 08:42:54 controller systemd-networkd[1002]: vxlan-1: Lost carrier 
+Sep 1 08:42:54 controller networkd-dispatcher[1126]: Failed to request link: No such device Sep 1 08:42:54 controller networkd-dispatcher[1126]: ERROR:Failed to get interface "vxlan-1" status: Command '['/bin/networkctl', 'status', '--no-pager', '--no-legend', '--', 'vxlan-1']' returned non-zero 
+exit status 1.
+```
+- service neutron-linuxbridge-agent 시작시 생기는 syslog 내용<br>
+```bash
+# 이 두 명령어가 제대로 작동 X
+$ sysctl net.bridge.bridge-nf-call-iptables
+$ sysctl net.bridge.bridge-nf-call-ip6tables
+
+# 다음 명령어를 실행
+$ vim /etc/sysctl.d/51-linuxbr-agent.conf
+
+net.bridge.bridge-nf-call-iptables = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+
 ```
