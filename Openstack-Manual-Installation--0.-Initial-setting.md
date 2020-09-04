@@ -19,10 +19,10 @@
 - Disk : 50GB
 
 ### 2. Compute Node
-- CPU : 2
+- CPU : 4
 - Memory : 4GB
-- NIC1 : Public 네트워크 (NAT) - 192.168.122.12
-- NIC2 : Internal 네트워크 (Host-only) - 192.168.123.12
+- NIC1 : Public 네트워크 (NAT) - 192.168.122.22
+- NIC2 : Internal 네트워크 (Host-only) - 192.168.123.22
 - Disk : 50GB
 <br><br>
 # Openstack 구성
@@ -31,7 +31,7 @@
 ```bash
 $ vi /etc/hosts
 192.168.123.11 Controller
-192.168.123.12 compute
+192.168.123.22 compute
 ```
 ### 2) NTP 설치 및 설정
 노드 사이의 서비스들을 동기화 시기키 위해 설정
