@@ -1,6 +1,5 @@
 # Openstack Infra 구성도
-![Untitled Diagram](https://user-images.githubusercontent.com/66814895/92198506-8833b900-eeaf-11ea-824a-746b8bdfaa27.jpg)
-
+![구성도](https://user-images.githubusercontent.com/66814895/92198648-dc3e9d80-eeaf-11ea-8712-6043ec6f667a.jpg)
 # 프로젝트 환경
 
 하이퍼바이저 : VMware  
