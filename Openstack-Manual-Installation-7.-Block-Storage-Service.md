@@ -52,35 +52,30 @@ $ openstack endpoint create --region RegionOne volumev3 admin http://controller:
 ```bash
 $ apt install cinder-api cinder-scheduler
 
-$ vi /etc/placement/placement.conf
+$ vi /etc/cinder/cinder.conf
 # 해당부분만 변경 및 추가
 
-[placement_database]
-...
-connection = mysql+pymysql://cinder:dkagh1.@controller/cinder
+[database]
+connection = mysql+pymysql://cinder:stack@controller/cinder
 
 [DEFAULT]
-...
-transport_url = rabbit://openstack:dkagh1.@controller
+transport_url = rabbit://openstack:stack@controller
 auth_strategy = keystone
 my_ip = 192.168.123.11
 
 [keystone_authtoken]
-...
 www_authenticate_uri = http://controller:5000
 auth_url = http://controller:5000
 memcached_servers = controller:11211
 auth_type = password
-project_domain_id = default
-user_domain_id = default
+project_domain_name = default
+user_domain_name = default
 project_name = service
 username = cinder
 password = dkagh1.
 
 [oslo_concurrency]
-...
 lock_path = /var/lib/cinder/tmp
-
 
 
 $ vi /etc/nova/nova.conf
@@ -174,30 +169,4 @@ $ openstack catalog show object-store
 $ service tgt restart
 $ service cinder-volume restart
 $ service cinder-backup restart
-```
-
-
-
-
-
-
-### 6) Verify operation - 상태 확인 
-```bash
-# admin 계정으로 접속
-$ . admin-openrc
-
-# 서비스 준비 상태 확인
-$ placement-status upgrade check
-
-+----------------------------------+
-| Upgrade Check Results            |
-+----------------------------------+
-| Check: Missing Root Provider IDs |
-| Result: Success                  |
-| Details: None                    |
-+----------------------------------+
-| Check: Incomplete Consumers      |
-| Result: Success                  |
-| Details: None                    |
-+----------------------------------+
 ```
