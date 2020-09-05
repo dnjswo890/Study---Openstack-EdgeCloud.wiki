@@ -1,5 +1,10 @@
 # Networking Service 
-- Networking Service는 다른 OpenStack서비스들의 네트워크를 생성하고 인터페이스 디바이스에대한 연결을 관리
+- Networking Service는 다른 OpenStack서비스들의 네트워크를 생성하고 인터페이스 디바이스에대한 연결을 관리<br><br>
+- Neutron Plug-in : 다양한 소프트웨어, 하드웨어 기반의 기술을 사용해 네트워크를 구축<br>
+    - Core Plug-in : L2 네트워킹 및 IP 주소관리와 같은 중요한 역할을 수행<br>
+    - Service Plug-in : 방화벽, 로드밸런싱, VPN과같은 부가적인 역할을 수행<br>
+- ML2(Module Layer 2) neutron plug-in : 다양한 Layer2 네트워크 기술을 동시에 사용할 수 있도록 해주는 프레임워크<br>
+    - Type Driver : 네트워크의 방식 (
 ## 1. Controller Node 설정
 ### 1) DB 설정
 ```bash
