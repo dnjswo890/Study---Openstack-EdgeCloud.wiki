@@ -1,5 +1,5 @@
 # Placement Service 
-- Placement Service는 리소스의 클래스 별 사용 가능한 양과 사용중인 양을 확인
+- Placement Service : 리소스의 클래스 별 사용 가능한 양과 사용중인 양을 확인
 ### 1) DB 생성
 ```bash
 $ mysql
