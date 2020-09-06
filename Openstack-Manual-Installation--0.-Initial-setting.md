@@ -34,7 +34,7 @@ $ vi /etc/hosts
 192.168.123.22 compute
 ```
 ### 2) NTP 설치 및 설정
-노드 사이의 서비스들을 동기화 시기키 위해 설정
+노드 사이의 시간을 동기화 시기키 위해 설정
 
 - Controller Node
 ```bash
@@ -66,8 +66,14 @@ $ chronyc sources
 ### 3) Openstack 패키지 설치
 - 오픈스택 리포지토리 활성화
 ```bash
+$ apt install python3-pip -y
+
+$ update-alternatives --install /usr/bin/python python /usr/bin/python3.6 1
+$ update-alternatives --config python
+$ sudo -H pip3 install --upgrade pip
 $ apt install software-properties-common
 
+# stein 저장소 활성화
 $ add-apt-repository cloud-archive:stein
 
 $ apt update && apt dist-upgrade
