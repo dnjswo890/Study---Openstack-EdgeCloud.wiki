@@ -1,5 +1,5 @@
 # Image Service
-- Image Service는 사용자에게 가상머신 이미지 검색, 등록, 사용을 제공
+- Image Service : 사용자에게 가상머신 이미지 검색, 등록, 사용을 제공
 ### 1) DB 생성
 ```bash
 $ mysql
