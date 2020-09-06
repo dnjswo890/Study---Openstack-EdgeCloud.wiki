@@ -1,6 +1,6 @@
 # Openstack
 [Openstack](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack "Openstack")
-## Openstack Manual Installation
+### Openstack Manual Installation
 [0. Initial setting](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation--0.-Initial-setting "0. Initial setting")
 <br>
 [ 1. Identity Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation--1.-Identity-Service " 1. Identity Service")
