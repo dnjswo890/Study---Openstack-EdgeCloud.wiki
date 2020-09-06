@@ -1,5 +1,5 @@
 # Block Storage Service
-- Block Storage Service
+- Block Storage Service : Nova에게 블록스토리지를 제공
 ## 1. Controller Node 설정
 ### 1) DB 생성
 ```bash
