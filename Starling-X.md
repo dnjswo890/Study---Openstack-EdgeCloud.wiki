@@ -16,5 +16,5 @@
     - 서비스 관리 : 서비스에 대한 자동적인 또는 수동적인 모니터링 수행, 서비스 장애의 영향을 명시화, 고가용성 관리 등의 기능을 수행
     - 오류 관리 : 알람시스템 유지, 쿼리 알람이나 이벤트에 관한 REST API 제공 등의 기능을 수행
     - 소프트웨어 관리(진행중) : 보완관련 및 새로운 기능들에 대한 소프트웨어 업데이트 배포를 자동화, 롤링업데이트 솔루션을 통합, 모든 소프트웨어 업그레이드 관리 등의 기능을 수행
-
-[참고 문건](https://www.starlingx.io/collateral/StarlingX_Onboarding_Deck_for_Web.pdf "참고문건")
+<br><br>
+- [참고 문건](https://www.starlingx.io/collateral/StarlingX_Onboarding_Deck_for_Web.pdf "참고문건")
