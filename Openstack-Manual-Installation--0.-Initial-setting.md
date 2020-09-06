@@ -69,8 +69,11 @@ $ chronyc sources
 $ apt install python3-pip -y
 
 $ update-alternatives --install /usr/bin/python python /usr/bin/python3.6 1
+
 $ update-alternatives --config python
+
 $ sudo -H pip3 install --upgrade pip
+
 $ apt install software-properties-common
 
 # stein 저장소 활성화
