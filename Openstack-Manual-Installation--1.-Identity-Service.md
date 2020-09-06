@@ -1,5 +1,5 @@
 # Identity Service 
-- Identity service는 인증, 권한을 관리하고 서비스 카탈로그를 제공하는 통일된 하나의 포인트를 제공 <br>
+- Identity service : 인증, 권한을 관리하고 서비스 카탈로그를 제공하는 통일된 하나의 포인트를 제공 <br>
   Openstack의 서비스 및 리소스를 사용하려면 Identity Service(Keystone)을 통해 인증을 받아야 사용 가능
 ### 1) DB 생성
 ```bash
