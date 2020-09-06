@@ -1,5 +1,5 @@
 # Compute Service
-- Compute Service를 통하여 클라우드 컴퓨팅 시스템을 관리<br>
+- Compute Service : 클라우드 컴퓨팅 시스템을 관리<br>
   Nova를 통하여 가상머신을 생성, 삭제 및 관리
 
 ## 1. Controller Node 설정
