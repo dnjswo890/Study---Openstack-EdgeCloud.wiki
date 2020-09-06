@@ -1,5 +1,5 @@
 # Networking Service 
-- Networking Service는 다른 OpenStack서비스들의 네트워크를 생성하고 인터페이스 디바이스에대한 연결을 관리<br><br>
+- Networking Service : 다른 OpenStack서비스들의 네트워크를 생성하고 인터페이스 디바이스에 대한 연결을 관리<br><br>
 - Provider Network : 가장 기본적인 네트워크 방식, Layer2의 기술들을 사용
 - Self-service Network : Provider Network서비스에 Layer3의 기술들을 추가
 
