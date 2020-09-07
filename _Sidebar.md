@@ -1,7 +1,7 @@
 # Openstack
 [Openstack](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack "Openstack")
 ### Openstack Manual Installation
-[0. Virtual Machine Setting](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack--Manual-Installation--0.-Virtual-Machine-Setting " 0. Virtual Machine Setting")
+[0. Virtual Machine Setting](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack--Manual-Installation-0.-Virtual-Machine-Setting " 0. Virtual Machine Setting")
 <br>
 [1. Initial setting](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-1.-Initial-setting "1. Initial setting")
 <br>
