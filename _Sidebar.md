@@ -1,21 +1,23 @@
 # Openstack
 [Openstack](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack "Openstack")
 ### Openstack Manual Installation
-[1. Initial setting](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation--0.-Initial-setting "1. Initial setting")
+[0. Virtual Machine Setting](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack--Manual-Installation--0.-Virtual-Machine-Setting " 0. Virtual Machine Setting")
 <br>
-[2. Identity Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation--1.-Identity-Service "2. Identity Service")
+[1. Initial setting](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation--1.-Initial-setting "1. Initial setting")
 <br>
-[3. Placement Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation--2.-Placement-Service "3. Placement Service")
+[2. Identity Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation--2.-Identity-Service "2. Identity Service")
 <br>
-[4. Image Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-3.-Image-Service "4. Image Service")
+[3. Placement Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation--3.-Placement-Service "3. Placement Service")
 <br>
-[5. Compute Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-4.-Compute-Service "5. Compute Service")
+[4. Image Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-4.-Image-Service "4. Image Service")
 <br>
-[6. Networking Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-5.-Networking-Service "6. Networking Service")
+[5. Compute Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-5.-Compute-Service "5. Compute Service")
 <br>
-[7. Horizon Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-6.-Horizon-Service "7. Horizon Service")
+[6. Networking Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-6.-Networking-Service "6. Networking Service")
 <br>
-[8. Block Storage Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-7.-Block-Storage-Service "8. Block Storage Service")
+[7. Horizon Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-7.-Horizon-Service "7. Horizon Service")
+<br>
+[8. Block Storage Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-8.-Block-Storage-Service "8. Block Storage Service")
 <br>
 # Edge Cloud System
 [Starling X](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Starling-X "Starling X")
