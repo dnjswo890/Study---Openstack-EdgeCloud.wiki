@@ -3,11 +3,11 @@
 ### Openstack Manual Installation
 [0. Virtual Machine Setting](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack--Manual-Installation--0.-Virtual-Machine-Setting " 0. Virtual Machine Setting")
 <br>
-[1. Initial setting](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation--1.-Initial-setting "1. Initial setting")
+[1. Initial setting](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-1.-Initial-setting "1. Initial setting")
 <br>
-[2. Identity Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation--2.-Identity-Service "2. Identity Service")
+[2. Identity Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-2.-Identity-Service "2. Identity Service")
 <br>
-[3. Placement Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation--3.-Placement-Service "3. Placement Service")
+[3. Placement Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-3.-Placement-Service "3. Placement Service")
 <br>
 [4. Image Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-4.-Image-Service "4. Image Service")
 <br>
