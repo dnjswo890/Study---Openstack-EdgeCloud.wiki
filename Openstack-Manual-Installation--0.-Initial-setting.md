@@ -1,31 +1,4 @@
-# Openstack Infra 구성도
-![구성도](https://user-images.githubusercontent.com/66814895/92198648-dc3e9d80-eeaf-11ea-8712-6043ec6f667a.jpg)
-# 프로젝트 환경
-
-하이퍼바이저 : VMware  
-
-사용한 이미지 : ubuntu-18.04.5-live-server
-
-오픈스택 버전 : Stein
-
-사용한 비밀번호 : dkagh1.
-
-## 가상머신 사양
-### 1. Controller Node
-- CPU : 4
-- Memory : 8GB
-- NIC1 : Public 네트워크 (NAT) - 192.168.122.11
-- NIC2 : Internal 네트워크 (Host-only) - 192.168.123.11
-- Disk : 50GB
-
-### 2. Compute Node
-- CPU : 4
-- Memory : 4GB
-- NIC1 : Public 네트워크 (NAT) - 192.168.122.22
-- NIC2 : Internal 네트워크 (Host-only) - 192.168.123.22
-- Disk : 50GB
-<br><br>
-# Openstack 구성
+# Openstack initial setting
 ## 1. 환경 구성
 ### 1) Host 구성
 ```bash
