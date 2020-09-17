@@ -1,0 +1,20 @@
+# Openstack 구성도
+![ARM](https://user-images.githubusercontent.com/66814895/93422296-6e9e6280-f8ee-11ea-979e-1c74e9f2dd1f.png)
+
+
+# 프로젝트 환경
+
+## 물리머신 사양
+### 1. V-raptor server node
+- CPU : 64bit ARM Cortex-A53 24cores
+- Memory : DDR4 16GB
+- Disk : M.2 SATA SSD 256GB
+- Network : 1Gbps Ethernet
+- OS : Ubuntu Server 18.04.5 arm64
+
+### 2. Compute Node
+- CPU : 64bit ARM Cortex -A72
+- Memory :LPDDR4 4GB
+- Disk : Micro SD 16GB
+- Network : 1000Mbps Ethernet
+- OS : Ubuntu Server 18.04.5 for Raspberry Pi
