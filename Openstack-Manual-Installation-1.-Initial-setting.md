@@ -23,6 +23,7 @@ $ netplan apply
 ### 2) Host 구성 
 ```bash
 $ vi /etc/hosts
+
 192.168.123.11 Controller
 192.168.123.22 compute
 ```
@@ -126,6 +127,7 @@ $ systemctl enable etcd
 $ systemctl restart etcd
 ```
 ## Compute Node
+```bash
 network:
   ethernets:
     ens33:
@@ -139,8 +141,13 @@ network:
       nameservers:
         addresses: [8.8.8.8]
   version: 2
+
+$ netplan apply
+```
 ### 2) Host 구성 
+```bash
 $ vi /etc/hosts
+
 192.168.123.11 Controller
 192.168.123.22 compute
 ```
