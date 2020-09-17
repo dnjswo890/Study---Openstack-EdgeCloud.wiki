@@ -1,12 +1,31 @@
 # Openstack initial setting
-## 1. 환경 구성
-### 1) Host 구성
+## Controller Node
+### 1) Network Setting
 ```bash
+$ vi /etc/netplan/00-installer-config.yaml
+
+network:
+  ethernets:
+    ens33:
+      addresses:
+      - 192.168.122.11
+      gateway4: 192.168.122.2
+      nameservers: [8.8.8.8]
+    ens34:
+      addresses:
+      - 192.168.123.11
+      nameservers:
+        addresses: [8.8.8.8]
+  version: 2
+
+$ netplan apply
+```
+### 2) Host 구성 
 $ vi /etc/hosts
 192.168.123.11 Controller
 192.168.123.22 compute
 ```
-### 2) NTP 설치 및 설정
+### 3) NTP 설치 및 설정
 노드 사이의 시간을 동기화 시기키 위해 설정
 
 - Controller Node
@@ -19,24 +38,11 @@ allow 192.168.123.0/24
 
 $ service chrony restart
 ```
-
-- Compute Node
-```bash
-$ apt install chrony
-
-$ vi /etc/chrony/chrony.conf
-
-#나머지 ntp서버 비활성화 처리
-server controller iburst
-
-$ service chrony restart
-```
 - Check
 ```bash
 $ chronyc sources
-# compute node에서는 ntp서버가 controller를 가르켜야함
 ```
-### 3) Openstack 패키지 설치
+### 4) Openstack 패키지 설치
 - 오픈스택 리포지토리 활성화
 ```bash
 $ apt install python3-pip -y
@@ -56,7 +62,7 @@ $ apt update && apt dist-upgrade
 
 $ apt install python3-openstackclient
 ```
-### 4) MariaDB 설치 및 설정
+### 5) MariaDB 설치 및 설정
 openstack 서비스들의 정보를 저장할 SQL 데이터베이스 설치
 ```bash
 $ apt install mariadb-server python-pymysql
@@ -76,7 +82,7 @@ $ service mysql restart
 $ mysql_secure_installation
 > mysql의 root 패스워드 설정 및 다른설정 초기화
 ```
-### 5) Rabbitmq 설치 및 설정
+### 6) Rabbitmq 설치 및 설정
 서비스 간 작업과 상태 정보에 대한 상호 교환 및 조정을 위해 message queue 설치
 ```bash
 $ apt install rabbitmq-server
@@ -87,7 +93,7 @@ $ rabbitmqctl add_user openstack dkagh1.
 $ rabbitmqctl set_permissions openstack ".*" ".*" ".*"
 # rabbitmq 사용자 권한 설정
 ```
-### 6) Memcached 설치 및 설정
+### 7) Memcached 설치 및 설정
 서비스를 위한 Identity 서비스 인증 메커니즘에서는 토큰을 캐싱하기 위해 Memcached 설치
 ```bash
 $ apt install memcached python-memcache
@@ -98,7 +104,7 @@ $ vi /etc/memcached.conf
 
 $ service memcached restart
 ```
-### 7) Etcd 설치 및 설정
+### 8) Etcd 설치 및 설정
 분산 키 잠금, 구성 저장 등을 위한 키 값 저장소인 Etcd 설치
 ```bash
 $ apt install etcd
@@ -117,4 +123,41 @@ ETCD_LISTEN_CLIENT_URLS="http://192.168.123.11:2379"
 
 $ systemctl enable etcd
 $ systemctl restart etcd
+```
+## Compute Node
+network:
+  ethernets:
+    ens33:
+      addresses:
+      - 192.168.122.22
+      gateway4: 192.168.122.2
+      nameservers: [8.8.8.8]
+    ens34:
+      addresses:
+      - 192.168.123.22
+      nameservers:
+        addresses: [8.8.8.8]
+  version: 2
+### 2) Host 구성 
+$ vi /etc/hosts
+192.168.123.11 Controller
+192.168.123.22 compute
+```
+### 3) NTP 설치 및 설정
+노드 사이의 시간을 동기화 시기키 위해 설정
+```bash
+$ apt install chrony
+
+$ vi /etc/chrony/chrony.conf
+
+#나머지 ntp서버 비활성화 처리
+server controller iburst
+
+$ service chrony restart
+```
+
+- Check
+```bash
+$ chronyc sources
+# compute node에서는 ntp서버가 controller를 가르켜야함
 ```
