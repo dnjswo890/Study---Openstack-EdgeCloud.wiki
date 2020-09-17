@@ -18,4 +18,4 @@
 - Memory :LPDDR4 4GB
 - Disk : Micro SD 16GB
 - Network : 1000Mbps Ethernet
-- OS : Ubuntu Server 18.04.5 for Raspberry Pi
+- OS : Ubuntu Server 18.04.5 for Raspberry Pi 4
