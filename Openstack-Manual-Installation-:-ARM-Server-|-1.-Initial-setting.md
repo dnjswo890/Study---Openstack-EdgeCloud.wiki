@@ -187,7 +187,14 @@ $ chown etcd:etcd /var/lib/etcd
 $ wget https://github.com/etcd-io/etcd/releases/download/v3.4.1/etcd-v3.4.1-linux-arm64.tar.gz
 $ tar -xvf etcd-v3.4.1-linux-arm64.tar.gz
 $ sudo cp etcd-v3.4.1-linux-arm64/etcd* /usr/bin/
+```
+>apt, wget명령어 사용시 오류가 날때
+>````bash
+> sudo rm /var/lib/dpkg/info/*
+> sudo dpkg --configure -a
+> apt-get update
 
+```bash
 $ vi /etc/etcd/etcd.conf.yml
 
 name: controller
@@ -199,8 +206,6 @@ initial-advertise-peer-urls: http://192.168.1.2:2380
 advertise-client-urls: http://192.168.1.2:2379
 listen-peer-urls: http://0.0.0.0:2380
 listen-client-urls: http://192.168.1.2:2379
-
-
 
 
 $ vi /lib/systemd/system/etcd.service
@@ -231,8 +236,6 @@ LimitNOFILE=65536
 [Install]
 WantedBy=multi-user.target
 Alias=etcd2.service
-
-
 
 
 $ systemctl daemon-reload
