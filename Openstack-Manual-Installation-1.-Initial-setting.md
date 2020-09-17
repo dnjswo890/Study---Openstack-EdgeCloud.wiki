@@ -21,6 +21,7 @@ network:
 $ netplan apply
 ```
 ### 2) Host 구성 
+```bash
 $ vi /etc/hosts
 192.168.123.11 Controller
 192.168.123.22 compute
