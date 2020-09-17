@@ -67,7 +67,7 @@ openstack 서비스들의 정보를 저장할 SQL 데이터베이스 설치
 ```bash
 $ apt install mariadb-server python-pymysql
 
-$vi /etc/mysql/mariadb.conf.d/99-openstack.cnf
+$ vi /etc/mysql/mariadb.conf.d/99-openstack.cnf
 [mysqld]
 bind-address = 192.168.123.11
 
