@@ -9,7 +9,7 @@ $ vi /etc/openstack-dashboard/local_settings.py
 ...
 OPENSTACK_HOST = "192.168.1.2"
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = '*'
 
 SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
 
