@@ -193,7 +193,7 @@ user_domain_name = default
 region_name = RegionOne
 project_name = service
 username = neutron
-password = stack
+password = dkagh1.
 service_metadata_proxy = true
 metadata_proxy_shared_secret = dkagh1.
 
