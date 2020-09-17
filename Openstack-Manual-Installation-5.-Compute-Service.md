@@ -87,8 +87,8 @@ password = dkagh1.
 [vnc]
 enabled = true
 ...
-server_listen = 192.168.122.11
-server_proxyclient_address = 192.168.122.11
+server_listen = 192.168.123.11
+server_proxyclient_address = 192.168.123.11
 
 [glance]
 ...
