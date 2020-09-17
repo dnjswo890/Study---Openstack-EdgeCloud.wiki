@@ -1,5 +1,6 @@
-# ARM Server OS Install
-## OS Version
+# OS Install
+## V-raptor
+### OS Version
 - [Ubuntu Server 18.04.5 arm64](http://ftp.kaist.ac.kr/ubuntu-cdimage/ubuntu-server/bionic/daily/20200810/bionic-server-arm64.iso)
 - 다운받은 OS 이미지로 부팅USB 제작
 
@@ -7,7 +8,7 @@
 
 - V-raptor에 PCIe 확장카드 연결 후 부팅USB 삽입
 
-## Serial 통신 ( 사용한 시리얼통신 프로그램 : Terra Term )
+### Serial 통신을 통하여 OS 설치 ( 사용한 시리얼통신 프로그램 : Terra Term )
 - V-raptor에 OS를 새로 설치하기 위해서는 시리얼 통신을 할 필요가 있음
 > V-raptor의 전원을 킨 후 esc를 눌러 바이오스로 진입한 다음 Boot Manager 선택
 ![1](https://user-images.githubusercontent.com/66814895/93427865-7dd6dd80-f8f9-11ea-9fa5-4f712f18de4e.png)<br><br><br>
@@ -31,8 +32,16 @@ Hostname, user 등 설정<br>
 ![10](https://user-images.githubusercontent.com/66814895/93427861-7ca5b080-f8f9-11ea-9cfc-e971b44bce1e.png)<br><br><br>
 설치 완료<br>
 진행되는 패키지 설치에서 아무것도 설치 X (자동으로 Openssh 설치하면 나중에 패키지 설치할 시 오류 발생)<br>
-![11](https://user-images.githubusercontent.com/66814895/93427865-7dd6dd80-f8f9-11ea-9fa5-4f712f18de4e.png)
+![11](https://user-images.githubusercontent.com/66814895/93427865-7dd6dd80-f8f9-11ea-9fa5-4f712f18de4e.png)<br><br><br>
 
+## Raspberry Pi
+### OS Version
+- [Ubuntu Server 18.04.5 for Raspberry Pi 4](https://ubuntu.com/download/raspberry-pi/thank-you?version=18.04.5&architecture=arm64+raspi4)
+- 다운받은 OS 이미지를 Mcro SD에 설치
+
+![1](https://user-images.githubusercontent.com/66814895/93429839-bf1cbc80-f8fc-11ea-9632-8c4863fe9b23.png)
+
+- Ubuntu가 설치된 Micro SD를 라즈베리파이에 삽입 후 시작
 
 
 
