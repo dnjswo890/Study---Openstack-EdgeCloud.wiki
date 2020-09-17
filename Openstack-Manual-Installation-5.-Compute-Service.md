@@ -164,18 +164,6 @@ project_name = service
 username = nova
 password = dkagh1.
 
-[neutron]
-...
-url = http://controller:9696
-auth_url = http://controller:5000
-auth_type = password
-project_domain_name = default
-user_domain_name = default
-region_name = RegionOne
-project_name = service
-username = neutron
-password = dkagh1.
-
 [vnc]
 ...
 enabled = true
