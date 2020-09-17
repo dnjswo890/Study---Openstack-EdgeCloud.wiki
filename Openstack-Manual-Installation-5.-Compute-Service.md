@@ -48,12 +48,11 @@ $ openstack endpoint create --region RegionOne \
 ```
 ### 3) Nova 설치 및 설정
 ```bash
-$ apt install nova-api nova-conductor nova-novncproxy nova-scheduler
+$ apt install nova-api nova-conductor nova-consoleauth nova-novncproxy nova-scheduler
 
 $ vi /etc/nova/nova.conf
 # 해당부분만 변경 및 추가
 
-# 패키징 버그 때문에 [DEFAULT] 섹션의 log_dir 옵션 삭제
 
 [api_database]
 ...
@@ -85,25 +84,11 @@ project_name = service
 username = nova
 password = dkagh1.
 
-[neutron]
-...
-url = http://controller:9696
-auth_url = http://controller:5000
-auth_type = password
-project_domain_name = default
-user_domain_name = default
-region_name = RegionOne
-project_name = service
-username = neutron
-password = dkagh1.
-service_metadata_proxy = true
-metadata_proxy_shared_secret = METADATA_SECRET
-
 [vnc]
 enabled = true
 ...
-server_listen = $my_ip
-server_proxyclient_address = $my_ip
+server_listen = 192.168.122.11
+server_proxyclient_address = 192.168.122.11
 
 [glance]
 ...
@@ -124,9 +109,6 @@ auth_url = http://controller:5000/v3
 username = placement
 password = dkagh1.
 ```
-- 참고<br>
-오픈스택 Nova 문서에는 설치하는 요소 중 nova-consoleauth이 있지만
-18.0.0 (Rocky) 부터 지원중단되고 그 다음부터 nova-consoleauth이 제거됨으로 설치 하지 않아도 됨
 ### 4) DB 동기화
 ```bash
 # nova-api database 구성
@@ -148,6 +130,7 @@ $ su -s /bin/sh -c "nova-manage cell_v2 list_cells" nova
 ```bash
 $ service nova-api restart
 $ service nova-scheduler restart
+$ service nova-consoleauth restart
 $ service nova-conductor restart
 $ service nova-novncproxy restart
 ```
@@ -197,7 +180,7 @@ password = dkagh1.
 ...
 enabled = true
 server_listen = 0.0.0.0
-server_proxyclient_address = $my_ip
+server_proxyclient_address = 192.168.122.22
 novncproxy_base_url = http://controller:6080/vnc_auto.html
 
 [glance]
