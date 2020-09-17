@@ -20,7 +20,7 @@
 [8. Block Storage Service](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-8.-Block-Storage-Service "8. Block Storage Service")
 <br>
 ### Openstack Manual Installation : ARM Server
-[Openstack Manual Installation : ARM Server](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-:-ARM-Server)<br>
+[Specification](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-:-ARM-Server)<br>
 [0. OS install](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Openstack-Manual-Installation-:-ARM-Server-%7C-0.-OS-install)<br>
 # Edge Cloud System
 [Starling X](https://github.com/dnjswo890/Study---Openstack-EdgeCloud/wiki/Starling-X "Starling X")
