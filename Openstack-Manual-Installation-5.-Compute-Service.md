@@ -168,7 +168,7 @@ password = dkagh1.
 ...
 enabled = true
 server_listen = 0.0.0.0
-server_proxyclient_address = 192.168.122.22
+server_proxyclient_address = 192.168.123.22
 novncproxy_base_url = http://controller:6080/vnc_auto.html
 
 [glance]
