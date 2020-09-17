@@ -12,7 +12,7 @@ network:
       addresses:
         - 192.168.0.2/24
         - 192.168.1.2/24
-      gateway4: 10.0.10.1
+      gateway4: 192.168.0.1
       nameservers:
         addresses: [8.8.8.8]
 
@@ -32,7 +32,7 @@ $ apt install chrony
 
 $ vi /etc/chrony/chrony.conf
 
-allow 192.168.123.0/24
+allow 192.168.1.0/24
 
 $ service chrony restart
 ```
@@ -100,7 +100,7 @@ $ apt install mariadb-server python-pymysql
 
 $ vi /etc/mysql/mariadb.conf.d/99-openstack.cnf
 [mysqld]
-bind-address = 192.168.123.11
+bind-address = 192.168.1.2
 
 default-storage-engine = innodb
 innodb_file_per_table
@@ -131,7 +131,7 @@ $ apt install memcached python-memcache
 
 $ vi /etc/memcached.conf
 
--l 192.168.123.11
+-l 192.168.1.2
 
 $ service memcached restart
 ```
@@ -246,19 +246,19 @@ $ systemctl restart etcd
 
 ## Compute Node
 ```bash
+$ vi /etc/netplan/50-cloud-init.yaml
+
 network:
+  version: 2
+  renderer: networkd
   ethernets:
-    ens33:
+    eth0:
       addresses:
-      - 192.168.122.22
-      gateway4: 192.168.122.2
-      nameservers: [8.8.8.8]
-    ens34:
-      addresses:
-      - 192.168.123.22
+        - 192.168.0.3/24
+        - 192.168.1.3/24
+      gateway4: 192.168.0.1
       nameservers:
         addresses: [8.8.8.8]
-  version: 2
 
 $ netplan apply
 ```
@@ -266,17 +266,17 @@ $ netplan apply
 ```bash
 $ vi /etc/hosts
 
-192.168.123.11 Controller
-192.168.123.22 compute
+192.168.1.2 Controller
+192.168.1.3 compute
 ```
 ### 3) NTP 설치 및 설정
 노드 사이의 시간을 동기화 시기키 위해 설정
 ```bash
 $ apt install chrony
 
+#나머지 ntp서버 비활성화 처리
 $ vi /etc/chrony/chrony.conf
 
-#나머지 ntp서버 비활성화 처리
 server controller iburst
 
 $ service chrony restart
