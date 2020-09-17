@@ -177,7 +177,26 @@ $ vi /etc/neutron/metadata_agent.ini
 [DEFAULT]
 ...
 nova_metadata_host = controller
-metadata_proxy_shared_secret = METADATA_SECRET
+metadata_proxy_shared_secret = dkagh1.
+
+
+# nova 설정파일 수정
+vi /etc/nova/nova.conf
+# 해당부분만 변경 및 추가
+...
+[neutron]
+url = http://controller:9696
+auth_url = http://controller:5000
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+region_name = RegionOne
+project_name = service
+username = neutron
+password = dkagh1.
+service_metadata_proxy = true
+metadata_proxy_shared_secret = dkagh1.
+
 
 ```
 ### 4) DB 구성
@@ -249,6 +268,23 @@ firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
 $ sysctl net.bridge.bridge-nf-call-iptables
 
 $ sysctl net.bridge.bridge-nf-call-ip6tables
+
+
+# nova 설정파일 수정
+vi /etc/nova/nova.conf
+# 해당부분만 변경 및 추가
+...
+[neutron]
+...
+url = http://controller:9696
+auth_url = http://controller:5000
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+region_name = RegionOne
+project_name = service
+username = neutron
+password = dkagh1.
 ```
 ### 2) Neutron 재시작
 ```bash
