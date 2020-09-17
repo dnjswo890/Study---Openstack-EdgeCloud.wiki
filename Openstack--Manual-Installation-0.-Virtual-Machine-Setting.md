@@ -37,11 +37,11 @@ Bridged를 사용하려면 가상 NIC할당 가능한 IP가 존재해야함
 - NAT 설정 
     - subnet : 192.168.122.0/24
     - gateway : 192.168.122.2
-    - Dhcp : yes
+    - DHCP : yes
 ![nat](https://user-images.githubusercontent.com/66814895/92396715-73318100-f160-11ea-8867-7af82db95d05.png)
 - Host-only 설정
      - subnet : 192.168.123.0/24
-     - Dhcp : yes
+     - DHCP : yes
 
 ![host](https://user-images.githubusercontent.com/66814895/92410419-f792fc80-f17e-11ea-9096-b695b4eec293.png)
 
