@@ -29,8 +29,6 @@ $ vi /etc/hosts
 ```
 ### 3) NTP 설치 및 설정
 노드 사이의 시간을 동기화 시기키 위해 설정
-
-- Controller Node
 ```bash
 $ apt install chrony
 
