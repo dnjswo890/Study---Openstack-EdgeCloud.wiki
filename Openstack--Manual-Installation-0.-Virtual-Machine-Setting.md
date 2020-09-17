@@ -1,5 +1,6 @@
 # Openstack 구성도
-![구성도](https://user-images.githubusercontent.com/66814895/92198648-dc3e9d80-eeaf-11ea-8712-6043ec6f667a.jpg)
+![92198648-dc3e9d80-eeaf-11ea-8712-6043ec6f667a](https://user-images.githubusercontent.com/66814895/93420633-5593b280-f8ea-11ea-863a-1565150d604f.jpg)
+
 # 프로젝트 환경
 
 하이퍼바이저 : VMware  
