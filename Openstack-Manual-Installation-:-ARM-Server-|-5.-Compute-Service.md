@@ -203,6 +203,8 @@ $ vi /etc/nova/nova-compute.conf
 ...
 virt_type = qemu
 ```
+> 라즈베리파이의 하드웨어 가상화 지원을 활성화 해야함
+> 라즈베리파이는 바이오스 자체가 없어 운영체제를 수정하여 실행시키는 방식으로 가상화 지원을 활성화 해야하는것으로 보임
 ### 5) Nova 재시작
 ```bash
 $ service nova-compute restart
