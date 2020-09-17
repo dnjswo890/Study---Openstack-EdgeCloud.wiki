@@ -242,7 +242,8 @@ $ systemctl daemon-reload
 $ systemctl enable etcd
 $ systemctl restart etcd
 ```
-
+[참고링크 1](https://docs.openstack.org/ko_KR/install-guide/environment-etcd-obs.html)
+[참고링크 2](https://techspertadvice.com/creating-a-highly-available-aarch64-arm64-etcd-cluster-on-raspberry-pi/)
 
 ## Compute Node
 ```bash
