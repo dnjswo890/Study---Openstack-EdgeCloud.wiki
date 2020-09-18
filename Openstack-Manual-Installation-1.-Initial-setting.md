@@ -65,6 +65,8 @@ $ apt install python3-openstackclient
 ### 5) MariaDB 설치 및 설정
 openstack 서비스들의 정보를 저장할 SQL 데이터베이스 설치
 ```bash
+$ sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.asc'
+$ sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] https://ftp.harukasan.org/mariadb/repo/10.5/ubuntu bionic main'
 $ apt install mariadb-server python-pymysql
 
 $ vi /etc/mysql/mariadb.conf.d/99-openstack.cnf
