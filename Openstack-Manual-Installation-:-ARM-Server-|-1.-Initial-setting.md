@@ -2,7 +2,7 @@
 ## 1. Controller Node - V-raptor
 ### 1) Network Setting
 ```bash
-$ vi /etc/netplan/50-cloud-init.yaml
+$ vi /etc/netplan/01-netcfg.yaml
 
 network:
   version: 2
