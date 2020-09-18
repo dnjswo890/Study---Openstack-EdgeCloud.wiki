@@ -34,12 +34,21 @@ Hostname, user 등 설정<br>
 진행되는 패키지 설치에서 아무것도 설치 X (자동으로 Openssh 설치하면 나중에 패키지 설치할 시 오류 발생)<br>
 ![11](https://user-images.githubusercontent.com/66814895/93427865-7dd6dd80-f8f9-11ea-9fa5-4f712f18de4e.png)<br><br><br>
 
+- 원격접속을 위해 openssh-server 설치
+```bash
+$ apt update
+$ apt upgrade
+$ apt install openssh-server
+```
+
 ## Raspberry Pi
 ### OS Version
 - [Ubuntu Server 18.04.5 for Raspberry Pi 4](https://ubuntu.com/download/raspberry-pi/thank-you?version=18.04.5&architecture=arm64+raspi4)
 - 다운받은 OS 이미지를 Mcro SD에 설치
 
 ![1](https://user-images.githubusercontent.com/66814895/93429839-bf1cbc80-f8fc-11ea-9632-8c4863fe9b23.png)
+
+- ssh접속을 위해 우분투가 설치된 MicroSD 내에 이름이 ssh인 파일(확장자가 없어야함) 을 생성
 
 - Ubuntu가 설치된 Micro SD를 라즈베리파이에 삽입 후 시작
 
