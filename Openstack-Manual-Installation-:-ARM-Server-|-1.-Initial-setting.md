@@ -22,7 +22,7 @@ $ netplan apply
 ```bash
 $ vi /etc/hosts
 
-192.168.1.2 Controller
+192.168.1.2 controller
 192.168.1.3 compute
 ```
 ### 3) NTP 설치 및 설정
