@@ -1,6 +1,6 @@
 # Openstack Manual Installation
 ## Openstack 구성도
-![Untitled Diagram](https://user-images.githubusercontent.com/66814895/93425513-1ae34780-f8f5-11ea-8bf7-aa4b7d8b6b3b.png)
+![1](https://user-images.githubusercontent.com/66814895/93656114-f0af9800-fa62-11ea-8219-7914c73eb37d.png)
 
 
 ## 프로젝트 환경
