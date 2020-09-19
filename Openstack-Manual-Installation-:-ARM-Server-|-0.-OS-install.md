@@ -11,7 +11,6 @@
 ### Serial 통신을 통하여 OS 설치 ( 사용한 시리얼통신 프로그램 : Terra Term )
 - V-raptor에 OS를 새로 설치하기 위해서는 시리얼 통신을 할 필요가 있음
 > V-raptor의 전원을 킨 후 esc를 눌러 바이오스로 진입한 다음 Boot Manager 선택
-![1](https://user-images.githubusercontent.com/66814895/93427865-7dd6dd80-f8f9-11ea-9fa5-4f712f18de4e.png)<br><br><br>
 준비한 부팅USB를 선택하여 부팅<br>
 ![2](https://user-images.githubusercontent.com/66814895/93427531-ebced500-f8f8-11ea-8f89-41611be4a4d2.png)<br><br><br>
 Install Ubuntu Server를 선택하여 OS설치 시작<br>
