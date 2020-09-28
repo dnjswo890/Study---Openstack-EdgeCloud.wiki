@@ -1,5 +1,5 @@
 # Horizon Service
-- Identity service : 유저가 대시보드를 통하여 오픈스택의 리소스를 제어 가능하게 해줌
+- Horizon Service : 유저가 대시보드를 통하여 오픈스택의 리소스를 제어 가능하게 해줌
 ### 1) Horizon 설치 및 설정
 ```bash
 $ apt install openstack-dashboard
